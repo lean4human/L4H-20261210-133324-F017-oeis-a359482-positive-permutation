@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133324-F017-oeis-a359482-positive-permutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the sequence A359482 a permutation of the positive integers? Since its terms are distinct and positive by construction, this asks whether for every positive integer $m$ there is an index $n\\ge 1$ such that $a(n)=m$.",
+          "title": "Is OEIS A359482 a permutation of the positive integers?",
+          "value": "The question asks whether a greedy rule involving only adjacent decimal strings produces a global enumeration of the positive integers."
+        },
+        "zh": {
+          "statement": "数列 A359482 是所有正整数的一个排列吗？由于按定义各项互异且均为正整数，所问等价于对每个正整数 $m$，是否存在下标 $n\\ge 1$ 使得 $a(n)=m$。",
+          "title": "OEIS A359482 是否为正整数的排列？",
+          "value": "该问题考察仅约束相邻项十进制数字串的贪心规则能否生成遍历全部正整数的数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Angelini",
+          "Hans Havermann",
+          "Maximilian F. Hasler"
+        ],
+        "locator": "OEIS A359482, COMMENTS, the permutation question and M. F. Hasler’s comment of 3 July 2023. The entry heading, OFFSET and EXAMPLE define the sequence.",
+        "path": "README.md",
+        "prior_credit": "Eric Angelini and Hans Havermann are the credited sequence authors. The permutation question in COMMENTS is unsigned. Maximilian F. Hasler explicitly conjectured a negative answer on 3 July 2023. His 29 September 2026 comment credits the formal proof of the first part to Wenlin Zhang and Haobo Ma and reports his own proof of the full conjecture on the OEIS wiki. The fixed TrureTuring declaration proves that the greedy sequence misses 2, refuting the permutation property.",
+        "revision": "5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
+        "sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be"
+      },
+      "state": "preparing",
+      "target_digest": "64c586566b91f1d6e8944e3a31a0bded98b30941ac49101f15762c482a28b333"
+    }
+  }
 }
