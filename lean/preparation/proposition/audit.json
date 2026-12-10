@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean gives zero the canonical string [0]. Both the operands used in the recurrence and their sum lie above zero.",
+      "clause": "decimal-digit-strings",
+      "conclusion": "The Lean value is the ordinary base-ten digit string without leading zeros, as the frozen manuscript specifies.",
+      "definitions": "Nat.digits 10 x supplies base-ten digits in little-endian order. Reversal gives the ordinary most-significant-first string.",
+      "dependencies": "This clause uses Mathlib Nat.digits and List.reverse. Base ten is written explicitly in the frozen definition.",
+      "hypotheses": "Each operand in the source is positive. Their sum is positive too, so those calls take the positive branch of D.",
+      "nonvacuity": "The first term is one, and the source displays the adjacent terms one and ten as a concrete instance of decimal conversion.",
+      "quantifiers": "The digit-string convention applies to each positive integer used as an operand or sum.",
+      "scope_and_credit": "The base-ten convention comes from the OEIS heading and EXAMPLE. Angelini and Havermann are the credited sequence authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block may start at the first digit or cross the join. For 1 and 10 it is 11, a prefix of the joined string 110.",
+      "clause": "ordered-contiguous-substring",
+      "conclusion": "The digits of the sum are the sought block. The containing string is the concatenation of the two term digit strings.",
+      "definitions": "List append places the current digits first and the candidate digits second. List.IsInfix tests for a contiguous block.",
+      "dependencies": "Legal uses the frozen D and Mathlib list append and infix. The recorded upstream sequence_legal applies the same rule at all positive indices.",
+      "hypotheses": "The positive current term and candidate determine the decimal strings in the same order as the two operands in the source.",
+      "nonvacuity": "The OEIS EXAMPLE explicitly gives 1 plus 10 and 10 plus 99 as adjacent pairs that satisfy this directed substring condition.",
+      "quantifiers": "At each positive index the local test is applied to the current term and each eligible successor candidate.",
+      "scope_and_credit": "The adjacency rule is in the entry heading and EXAMPLE. The fixed Lean definition transcribes the rule for the sequence credited to Angelini and Havermann.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction also maps zero to state zero. The positive-index bound excludes that extra Lean input from the target.",
+      "clause": "initial-value-and-positive-indexing",
+      "conclusion": "The displayed initial value and offset are realized together by seq 1 = 1 and the successor state transition.",
+      "definitions": "State zero records the current term one and the used set {1}. Consequently seq 1 reads that first term.",
+      "dependencies": "The shift is standard natural-number subtraction. Reading the first component uses the initial-state equation of A359482.state.",
+      "hypotheses": "The source OFFSET has first component one. The theorem explicitly restricts the witnessing natural index to at least one.",
+      "nonvacuity": "The displayed prefix starts with one, and the definitional initial state is present regardless of later successor computations.",
+      "quantifiers": "Public indices begin at one. Each positive index n uses the first component of the state at index n minus one.",
+      "scope_and_credit": "OEIS OFFSET and the displayed terms locate the indexing convention and initial value for the authors’ sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first choice the set already contains one. Including the current term in the set prevents an immediate repeat as well.",
+      "clause": "positive-unused-terms",
+      "conclusion": "Positivity and nonmembership hold for each chosen successor. Together with the initial value they give positive, pairwise distinct terms.",
+      "definitions": "The state starts with {1} and inserts each new successor. This is the set of terms through the current positive index.",
+      "dependencies": "The frozen Finset state and insertion track membership, and natural sInf implements least choice from the nonempty set.",
+      "hypotheses": "A candidate must be positive, absent from the used set and legal after the current term before it enters the set passed to sInf.",
+      "nonvacuity": "The fixed upstream next_spec uses legal successors larger than the maximum of the finite used set, so the candidate set is nonempty.",
+      "quantifiers": "Every step searches natural-number candidates and tests nonmembership against the full finite set of previously selected terms.",
+      "scope_and_credit": "The entry heading describes distinct positive terms. The used-set recursion encodes this condition at every index of the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transition from state zero uses current term one and used set {1}. The next state records the term at OEIS index two.",
+      "clause": "least-choice-and-state-update",
+      "conclusion": "A legal unused choice at any finite prefix can be extended by further legal unused choices, so picking the least at each step gives the lexicographically earliest sequence.",
+      "definitions": "The transition chooses A359482.next, the natural infimum of the legal positive unused candidates, and records the chosen term.",
+      "dependencies": "The copied state equations, next_spec and the recorded sequence_greedy characterization identify this recurrence with the fixed upstream sequence.",
+      "hypotheses": "At each step the current term is positive and the used prefix is finite. The ordered decimal substring rule restricts the candidates.",
+      "nonvacuity": "The fixed upstream arbitrarily_large_successor and next_spec supply an admissible continuation past each finite used set, including the first step.",
+      "quantifiers": "The step is defined at every state k, which corresponds to a positive current index k plus one.",
+      "scope_and_credit": "The least choice formalizes the lexicographic constraint in the OEIS heading and agrees with the candidate loop in Hasler’s PARI program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Value zero is outside the codomain and index zero is outside the witness range. Index one remains eligible and has value one.",
+      "clause": "positive-surjectivity",
+      "conclusion": "Surjectivity is the positive proposition asked by the entry. A proof that value two never occurs establishes its negation.",
+      "definitions": "A permutation here is a bijective enumeration of the positive integers. The sequence construction gives the positive codomain and injectivity.",
+      "dependencies": "The proposition uses the frozen seq. The fixed upstream declaration negates the same proposition after unfolding the copied definitions.",
+      "hypotheses": "The target concerns the fixed OEIS recurrence. The premise 0 < m selects exactly the required positive values.",
+      "nonvacuity": "There are positive m in the range of the universal quantifier and actual eligible indices. The first term realizes m = 1.",
+      "quantifiers": "Every natural m with 0 < m requires a possibly different natural index n with 1 ≤ n and the specified equality.",
+      "scope_and_credit": "The question is unsigned. Hasler conjectures its negative answer in COMMENTS, and Zhang and Ma supply the cited formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "274934b09c9453b9f3d202143c92e4214fddcdfbecc8f72afac3f46f7f76d14b",
+  "repository": "lean4human/L4H-20261210-133324-F017-oeis-a359482-positive-permutation",
+  "reviewer_operation": "site-review-wqtQ1zsuCsl3ckz2iMLMjDqnE-elXxYdbfIjpQBNwCw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the permutation question, the positive domains and initial offset, the base-ten digit representation and substring direction, the full used set, and the least choice at every step. The fixed upstream successor existence result removes any ambiguity about extending finite prefixes, so the greedy definition matches the OEIS lexicographic definition. Positivity and injectivity reduce the question to the stated positive-index surjectivity. Hasler’s two stronger conclusions are separately located in COMMENTS and lie outside this target.",
+  "source_digest": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $x$, use its usual base-ten digit string without leading zeros, denoted by $D(x)$.",
+      "id": "decimal-digit-strings",
+      "lean_fragment": "def A359482.D (x : ℕ) : List ℕ := if x = 0 then [0] else (Nat.digits 10 x).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which $D(a(n)+y)$ occurs as a contiguous substring of $D(a(n))\\mathbin{\\Vert}D(y)$.",
+      "id": "ordered-contiguous-substring",
+      "lean_fragment": "def A359482.Legal (x y : ℕ) : Prop :=\n  (A359482.D (x + y)).IsInfix (A359482.D x ++ A359482.D y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $a(1)=1$.",
+      "id": "initial-value-and-positive-indexing",
+      "lean_fragment": "noncomputable def A359482.seq (n : ℕ) : ℕ := (A359482.state (n - 1)).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n+1)$ is the smallest positive integer $y\\notin\\{a(1),\\ldots,a(n)\\}$",
+      "id": "positive-unused-terms",
+      "lean_fragment": "sInf {y | 0 < y ∧ y ∉ used ∧ A359482.Legal x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This is the lexicographically earliest sequence of distinct positive terms with the required adjacency rule, as in the OEIS definition.",
+      "id": "least-choice-and-state-update",
+      "lean_fragment": "      let y := A359482.next (A359482.state k).1 (A359482.state k).2\n      (y, insert y (A359482.state k).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since its terms are distinct and positive by construction, this asks whether for every positive integer $m$ there is an index $n\\ge 1$ such that $a(n)=m$.",
+      "id": "positive-surjectivity",
+      "lean_fragment": "∀ m : ℕ, 0 < m → ∃ n : ℕ, 1 ≤ n ∧ A359482.seq n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses positive-index surjectivity for the OEIS sequence. It gives the decimal substring rule, specifies the initial value and the least unused successor, and keeps the positive form of the question for a proof or disproof.",
+      "credit": "Eric Angelini and Hans Havermann are credited for the sequence. The permutation question is unsigned. Maximilian F. Hasler conjectured a negative answer on 3 July 2023 and later reported his own written proof of the full conjecture. The fixed Lean disproof is credited to Wenlin Zhang and Haobo Ma.",
+      "motivation": "A359482 builds a sequence from a rule on the decimal strings of two adjacent terms. The OEIS question asks whether that local rule yields a sequence containing every positive integer.",
+      "statement": "Is the sequence A359482 a permutation of the positive integers? Since its terms are distinct and positive by construction, this asks whether for every positive integer $m$ there is an index $n\\ge 1$ such that $a(n)=m$.",
+      "title": "Is OEIS A359482 a permutation of the positive integers?"
+    },
+    "zh": {
+      "contribution": "冻结目标用正下标上的满射性表达原问。它明确十进制连续子串规则、初值和最小未用后继，并以肯定命题登记，供后续证明或否证。",
+      "credit": "条目将数列署名给 Eric Angelini 和 Hans Havermann。排列问题未署名。Maximilian F. Hasler 于 2023 年 7 月 3 日猜测答案是否定的，后来报告自己已写出完整猜想的证明。固定 Lean 否证归 Wenlin Zhang 和 Haobo Ma。",
+      "motivation": "A359482 按相邻两项的十进制数字串递推。OEIS 所问的是这条局部规则能否生成包含每个正整数的数列。",
+      "statement": "数列 A359482 是所有正整数的一个排列吗？由于按定义各项互异且均为正整数，所问等价于对每个正整数 $m$，是否存在下标 $n\\ge 1$ 使得 $a(n)=m$。",
+      "title": "OEIS A359482 是否为正整数的排列？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133324-F017-oeis-a359482-positive-permutation",
+  "review_scope": {
+    "boundary_cases": "The OFFSET starts at one, where the term is one and the used set is {1}. The Lean index-zero value is outside the quantifier. The decimal extension D 0 is [0] and stays outside the positive recurrence.",
+    "correspondence": {
+      "conclusion": "Each positive natural number m must occur at some index n with 1 ≤ n. The fixed positive proposition states the permutation property asked in COMMENTS.",
+      "correspondence": "The successor rule preserves positivity and distinctness. Surjectivity onto the positive naturals therefore captures exactly the remaining requirement for a permutation of the positive integers.",
+      "definitions": "D reverses the base-ten digits into ordinary reading order. Legal checks that the sum digits are an infix of the first operand digits followed by the second operand digits.",
+      "hypotheses": "The sequence is fixed, with first term one and each successor the least positive unused legal term. Positivity of the requested value and the lower bound on the index are explicit in the target.",
+      "reviewer": "site-review-wqtQ1zsuCsl3ckz2iMLMjDqnE-elXxYdbfIjpQBNwCw",
+      "scope": "The target covers the unsigned permutation question. Hasler’s single-digit and below-100 multiple-of-ten claims each have a separate, stronger conclusion in his comment of 3 July 2023.",
+      "source_statement": "The unsigned question at OEIS A359482 COMMENTS asks whether the sequence is a permutation of the positive integers. The sequence heading, displayed terms, OFFSET and EXAMPLE specify the object."
+    },
+    "dependencies": "The frozen file imports Mathlib for natural digits, list infix, finite sets and natural-number infima. The fixed upstream sequence and formal disproof support correspondence and the proof submission.",
+    "domains": "The terms, candidates, requested values and indices are naturals. Positivity is enforced for candidates and requested values, and queried indices start at one.",
+    "nonvacuity": "The fixed upstream file gives an arbitrarily large legal successor for every positive current term. This supplies an unused successor outside each finite used set, so the least candidate exists at every step.",
+    "preparer": "site-publication-5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
+    "reviewer": "site-review-wqtQ1zsuCsl3ckz2iMLMjDqnE-elXxYdbfIjpQBNwCw",
+    "source_sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be",
+    "target_digest": "64c586566b91f1d6e8944e3a31a0bded98b30941ac49101f15762c482a28b333"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Angelini",
+      "Hans Havermann",
+      "Maximilian F. Hasler"
+    ],
+    "locator": "OEIS A359482, COMMENTS, the permutation question and M. F. Hasler’s comment of 3 July 2023. The entry heading, OFFSET and EXAMPLE define the sequence.",
+    "path": "README.md",
+    "prior_credit": "Eric Angelini and Hans Havermann are the credited sequence authors. The permutation question in COMMENTS is unsigned. Maximilian F. Hasler explicitly conjectured a negative answer on 3 July 2023. His 29 September 2026 comment credits the formal proof of the first part to Wenlin Zhang and Haobo Ma and reports his own proof of the full conjecture on the OEIS wiki. The fixed TrureTuring declaration proves that the greedy sequence misses 2, refuting the permutation property.",
+    "revision": "5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
+    "sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be"
+  },
+  "source_digest": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be",
+  "sources": {
+    "README.md": {
+      "sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Decimal digits in most significant first order. -/\ndef A359482.D (x : ℕ) : List ℕ := if x = 0 then [0] else (Nat.digits 10 x).reverse\n\n/-- The sum occurs as a contiguous block of the concatenated decimal digits. -/\ndef A359482.Legal (x y : ℕ) : Prop :=\n  (A359482.D (x + y)).IsInfix (A359482.D x ++ A359482.D y)\n\n/-- The least positive unused legal successor. -/\nnoncomputable def A359482.next (x : ℕ) (used : Finset ℕ) : ℕ :=\n  sInf {y | 0 < y ∧ y ∉ used ∧ A359482.Legal x y}\n\n/-- The current term and the finite set of terms already used. -/\nnoncomputable def A359482.state : ℕ → ℕ × Finset ℕ\n  | 0 => (1, {1})\n  | k + 1 =>\n      let y := A359482.next (A359482.state k).1 (A359482.state k).2\n      (y, insert y (A359482.state k).2)\n\n/-- The OEIS sequence with its first term at index one. -/\nnoncomputable def A359482.seq (n : ℕ) : ℕ := (A359482.state (n - 1)).1\n\n/-- Every positive integer occurs at a positive index of A359482. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 1 ≤ n ∧ A359482.seq n = m\n",
+    "state": "preparing",
+    "target_digest": "64c586566b91f1d6e8944e3a31a0bded98b30941ac49101f15762c482a28b333"
+  },
+  "target_id": "proposition"
+}

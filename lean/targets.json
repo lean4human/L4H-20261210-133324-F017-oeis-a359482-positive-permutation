@@ -24,6 +24,30 @@
           "value": "该问题考察仅约束相邻项十进制数字串的贪心规则能否生成遍历全部正整数的数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The OFFSET starts at one, where the term is one and the used set is {1}. The Lean index-zero value is outside the quantifier. The decimal extension D 0 is [0] and stays outside the positive recurrence.",
+        "correspondence": {
+          "conclusion": "Each positive natural number m must occur at some index n with 1 ≤ n. The fixed positive proposition states the permutation property asked in COMMENTS.",
+          "correspondence": "The successor rule preserves positivity and distinctness. Surjectivity onto the positive naturals therefore captures exactly the remaining requirement for a permutation of the positive integers.",
+          "definitions": "D reverses the base-ten digits into ordinary reading order. Legal checks that the sum digits are an infix of the first operand digits followed by the second operand digits.",
+          "hypotheses": "The sequence is fixed, with first term one and each successor the least positive unused legal term. Positivity of the requested value and the lower bound on the index are explicit in the target.",
+          "reviewer": "site-review-wqtQ1zsuCsl3ckz2iMLMjDqnE-elXxYdbfIjpQBNwCw",
+          "scope": "The target covers the unsigned permutation question. Hasler’s single-digit and below-100 multiple-of-ten claims each have a separate, stronger conclusion in his comment of 3 July 2023.",
+          "source_statement": "The unsigned question at OEIS A359482 COMMENTS asks whether the sequence is a permutation of the positive integers. The sequence heading, displayed terms, OFFSET and EXAMPLE specify the object."
+        },
+        "dependencies": "The frozen file imports Mathlib for natural digits, list infix, finite sets and natural-number infima. The fixed upstream sequence and formal disproof support correspondence and the proof submission.",
+        "domains": "The terms, candidates, requested values and indices are naturals. Positivity is enforced for candidates and requested values, and queried indices start at one.",
+        "evidence": {
+          "audit_sha256": "bfd48078fa00445133ed7d49acf03cd275fa63c14b5deed45db1f768da3c0c5b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "274934b09c9453b9f3d202143c92e4214fddcdfbecc8f72afac3f46f7f76d14b"
+        },
+        "nonvacuity": "The fixed upstream file gives an arbitrarily large legal successor for every positive current term. This supplies an unused successor outside each finite used set, so the least candidate exists at every step.",
+        "preparer": "site-publication-5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
+        "reviewer": "site-review-wqtQ1zsuCsl3ckz2iMLMjDqnE-elXxYdbfIjpQBNwCw",
+        "source_sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be",
+        "target_digest": "64c586566b91f1d6e8944e3a31a0bded98b30941ac49101f15762c482a28b333"
+      },
       "source": {
         "authors": [
           "Eric Angelini",
@@ -36,7 +60,7 @@
         "revision": "5ee39ab0d250fc9fceb56b8bf8856d618d2b6730",
         "sha256": "d902ce08577cff06251e71e7ff4bd54186356ce771d3326856fa1851001e79be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64c586566b91f1d6e8944e3a31a0bded98b30941ac49101f15762c482a28b333"
     }
   }
